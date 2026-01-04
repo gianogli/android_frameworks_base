@@ -2937,6 +2937,19 @@
     -->
     <integer name="config_screenTimeoutOverride">-1</integer>
 
+    <!-- User activity timeout: Screen-on synchronization delay in milliseconds.
+
+         Sets an additional delay before releasing the screen-on unblocker to synchronize
+         SurfaceFlinger with the display hardware. This prevents visual glitches where
+         certain UI elements, such as the clock, are displayed before the wallpaper has been
+         fully rendered. This ensures the compositor has sufficient time to finish the first
+         frame before the display is physically powered on.
+
+         This value must be greater than 0, otherwise the extra delay will not apply to the
+         screen-on unblocker policy.
+    -->
+    <integer name="config_screenOnReadyDelay">0</integer>
+
     <!-- User activity timeout: Maximum screen dim duration in milliseconds.
 
          Sets an upper bound for how long the screen will dim before the device goes

@@ -2195,9 +2195,21 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
 
     private void unblockScreenOn() {
         if (mPendingScreenOnUnblocker != null) {
+            int extraDelay = mContext.getResources().getInteger(
+                    com.android.internal.R.integer.config_screenOnReadyDelay);
+
+            if (extraDelay > 0) {
+                try {
+                    Thread.sleep(extraDelay);
+                } catch (InterruptedException e) {
+                    Slog.e(mTag, "Screen-on delay interrupted", e);
+                }
+            }
+
             mPendingScreenOnUnblocker = null;
             long delay = SystemClock.elapsedRealtime() - mScreenOnBlockStartRealTime;
-            Slog.i(mTag, "Unblocked screen on after " + delay + " ms");
+            Slog.i(mTag, "Unblocked screen on after " + delay + " ms (custom delay: "
+                    + extraDelay + "ms)");
             Trace.asyncTraceEnd(Trace.TRACE_TAG_POWER, SCREEN_ON_BLOCKED_TRACE_NAME, 0);
         }
     }
